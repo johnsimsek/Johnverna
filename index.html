@@ -1844,7 +1844,7 @@
       position: absolute;
       inset: 30px 34px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 24px;
       z-index: 2;
     }
@@ -2064,180 +2064,56 @@
     }
 
     /* --- YÜZEN WIDGET STYLES (PODCAST & TV) --- */
-    .floating-tv-widget {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-    }
-    
-    .tv-close-mini {
-      background: rgba(0,0,0,0.6);
-      color: white;
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 50%;
-      width: 22px;
-      height: 22px;
-      font-size: 0.65rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0;
-      margin-right: -4px;
-      transition: background 0.2s;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-    }
-    .tv-close-mini:hover { background: #ff4fa8; border-color: #ff4fa8; }
+[hidden]{display:none!important}
+.floating-tv-widget{position:fixed;right:16px;bottom:18px;z-index:9999;display:grid;justify-items:end;gap:4px}
+.dismiss{border-radius:50%;padding:0;width:22px;height:22px;background:#11091cd9;font-size:11px}
+.tv-box{border:2px solid #ff4fa8;background:radial-gradient(at top,#4a2135,#1f0b24);box-shadow:0 4px 15px #ff4fa855;border-radius:14px;overflow:hidden}
+#tvScreenContent{background:none;border:none;width:74px;height:54px;padding:0;font-size:17px}
+#tvName{font-size:10px}
 
-    .tv-box {
-      background: radial-gradient(circle at 50% 10%, #4a2135, #1f0b24);
-      border: 2px solid #ff4fa8;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(255, 79, 168, 0.4), inset 0 0 8px rgba(0,0,0,0.8);
-      position: relative;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      overflow: hidden;
-    }
 
-    .tv-box.state-mini {
-      width: 70px;
-      height: 54px;
-      cursor: pointer;
-    }
-    .tv-box.state-mini:hover { transform: scale(1.08); }
-    
-    .tv-box.state-mini .tv-screen-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      color: #fff;
-    }
+.state-mini>:not(#tvScreenContent),.state-expanded #tvScreenContent,
+.state-preview>:not(#wildVideo):not(#previewExpand),.tv-box:not(.state-preview) #previewExpand{display:none}
+.tv-box.state-preview{width:74px;height:54px;position:relative;background:#160c20}
+#wildVideo{display:block;width:100%;height:100%;background:#000;object-fit:contain;min-height:0}
+.state-preview #wildVideo{object-fit:cover;pointer-events:none}
+#previewExpand{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;padding:0}
+.floating-tv-widget{bottom:max(12px,env(safe-area-inset-bottom));right:12px}
+#floatingPodcastWrap{right:18px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 90px)}
+body:has(#floatingTvWidget:not([hidden]) .state-expanded) #floatingPodcastWrap{visibility:hidden}
+body:has(#podcastBox.open) #floatingTvWidget{visibility:hidden}
+#floatingPodcastWrap:has(#podcastBox.open){bottom:max(12px,env(safe-area-inset-bottom));right:16px}
+#podcastBtnCircle{width:40px;height:40px;font-size:19px}
+#podcastBox{height:min(48dvh,350px);width:min(320px,calc(100vw - 32px))}
+#podcastBox iframe{min-height:200px}
+#podcastBox{min-height:200px}
+.tv-box.state-expanded #floatingTvIframe{min-height:200px}
 
-    .tv-box.state-mini iframe, 
-    .tv-box.state-mini .tv-close-big,
-    .tv-box.state-mini .tv-fullscreen-btn,
-    .tv-box.state-mini .tv-channel-bar {
-      display: none !important;
-    }
-
-    .tv-box.state-expanded {
-      width: 85vw;
-      max-width: 380px;
-      height: 60vh; 
-      cursor: default;
-      border-width: 3px;
-      border-radius: 16px;
-    }
-    
-    .tv-box.state-expanded .tv-screen-content { display: none !important; }
-    .tv-box.state-expanded iframe {
-      display: block !important; 
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: #000;
-    }
-
-    .tv-channel-bar {
-      position: absolute;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: none;
-      gap: 8px;
-      z-index: 20;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: 90%;
-    }
-    .tv-box.state-expanded .tv-channel-bar { display: flex; }
-    
-    .tv-channel-btn {
-      background: rgba(0,0,0,0.8);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      cursor: pointer;
-      backdrop-filter: blur(4px);
-      transition: all 0.2s;
-    }
-    .tv-channel-btn:hover, .tv-channel-btn.active {
-      background: #ff4fa8;
-      border-color: #ff4fa8;
-      transform: translateY(-2px);
-    }
-
-    .tv-close-big {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(0,0,0,0.7);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
-      font-size: 1rem;
-      cursor: pointer;
-      z-index: 10;
-      display: none;
-      justify-content: center;
-      align-items: center;
-      backdrop-filter: blur(4px);
-    }
-    .tv-box.state-expanded .tv-close-big { display: flex; }
-    .tv-close-big:hover { background: #ff4fa8; }
-
-    .tv-fullscreen-btn {
-      position: absolute;
-      top: 6px;
-      right: 44px;
-      background: rgba(0,0,0,0.7);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
-      font-size: 1.2rem;
-      cursor: pointer;
-      z-index: 10;
-      display: none;
-      justify-content: center;
-      align-items: center;
-      backdrop-filter: blur(4px);
-      padding-bottom: 2px;
-    }
-    .tv-box.state-expanded .tv-fullscreen-btn { display: flex; }
-    .tv-fullscreen-btn:hover { background: #3466ff; }
-
-    .tv-box.fake-fullscreen {
-      position: fixed !important;
-      bottom: auto !important;
-      right: auto !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      max-width: none !important;
-      border-radius: 0 !important;
-      border: none !important;
-      z-index: 999999 !important;
-    }
-
+.tv-box.state-expanded{display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(380px,calc(100vw - 32px));height:min(60dvh,520px);overflow:auto}
+.tv-tools,.tv-channel-bar{display:flex;gap:6px;align-items:center;padding:8px;flex-wrap:wrap;justify-content:center}
+.tv-tools a{margin-right:auto;font-size:13px;padding:5px}
+.tv-tools button{font-size:17px}
+.tv-channel-btn{background:#14091bde;border:1px solid #ffffff55;font-weight:bold;padding:7px 10px}
+.tv-channel-btn.active{background:#c82778}
+.tv-box iframe{width:100%;height:100%;border:0;background:#000;min-height:180px}
+.tv-box.fake-fullscreen{position:fixed;inset:0;width:100%;height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media(max-height:500px){.tv-box.state-expanded{height:calc(100dvh - 26px)}.tv-box iframe{min-height:115px}}
+.note-pair{display:flex;gap:6px;align-items:stretch}
+.note-pair button{min-height:32px;white-space:nowrap}
+#shoppingListBtn{color:#780b44!important;background:#f8bbd0!important;border-color:#ef9cbd!important}
+.top-actions-row{justify-content:center}
+#radioInfo{font-size:.77rem;text-align:center}
+#radioInfo:has(#radioStatus:empty):has(a[hidden]){display:none}
+#radioInfo a,.tv-tools a{color:#ffe0ef}
+.floating-tv-widget button{color:white;cursor:pointer}
+.tv-tools button{border:1px solid #ffffff44;background:#0006;width:32px;height:32px;border-radius:50%}
+.floating-tv-widget .dismiss{border:1px solid #fff6}
+.tv-box.state-expanded{transition:none}
+body:has(.note-modal.open,.book-modal.open,.calendar-pop.open) :is(.floating-tv-widget,.floating-podcast-wrap){visibility:hidden}
     /* Floating Podcast Widget CSS */
     .floating-podcast-wrap {
       position: fixed;
-      bottom: 90px; 
+      bottom: 109px; 
       right: 24px;
       z-index: 9998;
       display: flex;
@@ -2573,9 +2449,10 @@
           <span id="countdownText">✈️🇹🇷 0 days left</span>
           <button id="countdownResetBtn" aria-label="Reset countdown">✕</button>
         </div>
-        <button id="quickNoteBtn" class="yellow-note-btn" type="button">
+        <div class="note-pair"><button id="quickNoteBtn" class="yellow-note-btn" type="button">
           <span>📝</span> Note
         </button>
+        <button id="shoppingListBtn" class="yellow-note-btn" type="button">🛒 Shopping List</button></div>
       </div>
     </div>
 
@@ -2643,6 +2520,7 @@
         <button class="play-icon-btn" id="openHeartFmBtn" aria-label="Play Heart FM" type="button" style="width: 28px; height: 28px; font-size: 0.8rem; background: rgba(52, 102, 255, 0.3);" title="Heart FM">▶</button>
       </div>
       
+      <div id="radioInfo" role="status"><span id="radioStatus"></span> <a id="powerLink" hidden target="_blank" rel="noopener" href="https://www.powerapp.com.tr/powerfm/">PowerApp ↗</a></div>
       <button class="tiny-btn" id="calendarToggleBtn" type="button">Avaa kalenteri</button>
 
       <div style="position:relative;">
@@ -2650,7 +2528,7 @@
         <div class="menu-panel" id="menuPanel">
           <button id="menuOpenBookBtn" type="button">Our Love Book</button>
           <button id="menuOpenDreamBookBtn" type="button">Our Dream Book</button>
-          <button id="menuShoppingListBtn" type="button">🛒 Shopping List</button>
+
           <button id="menuCountdownBtn" type="button">+ Edit Countdown</button>
           
           <!-- REMINDERS BUTTON RESTORED -->
@@ -2816,32 +2694,27 @@
          <button class="podcast-channel-btn" onclick="changePodcastChannel('yle', this, event)">Yle Podcast</button>
       </div>
     </div>
-    <div id="podcastBtnCircle" class="podcast-btn-circle" onclick="openPodcast(event)" title="Mert / Oytun / Yle Podcastleri">
+    <div id="podcastBtnCircle" class="podcast-btn-circle" role="button" tabindex="0" aria-label="Podcast" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="openPodcast(event)" title="Mert / Oytun / Yle Podcastleri">
        <div class="mini-sun-rays"></div>
        <div class="mini-sun-core"></div>
        <span class="podcast-icon-fg">🎙️</span>
     </div>
   </div>
 
-  <!-- --- YÜZEN (FLOATING) KENDİ İÇİNDE BÜYÜYEN TV WIDGET --- -->
-  <div id="floatingTvWidget" class="floating-tv-widget">
-    <button class="tv-close-mini" onclick="dismissEntireTv(event)" title="Tamamen Kapat">✕</button>
-    <div id="tvBox" class="tv-box state-mini" onclick="toggleMiniTv()">
-      <button class="tv-fullscreen-btn" onclick="toggleFakeFullscreen(event)" title="Tam Ekran">⛶</button>
-      <button class="tv-close-big" onclick="shrinkMiniTv(event)" title="Küçült">✕</button>
-      <div class="tv-screen-content" id="tvScreenContent">
-         <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: white;"><path d="M8 5v14l11-7z"/></svg>
-         <span style="font-size: 0.55rem; font-weight: bold; margin-top: 4px; text-shadow: 0 0 5px rgba(255,79,168,0.8);"> TV</span>
-      </div>
-      <iframe id="floatingTvIframe" src="" frameborder="0" allow="autoplay; fullscreen" playsinline style="width: 100%; height: 100%; border: none; background: #000; border-radius: 12px; pointer-events: auto;"></iframe>
-      <div class="tv-channel-bar" id="tvChannelBar">
-         <button class="tv-channel-btn active" onclick="changeChannel('beyaz', this, event)">Beyaz TV</button>
-         <button class="tv-channel-btn" onclick="changeChannel('trtbelgesel', this, event)">TRT Belgesel</button>
-         <button class="tv-channel-btn" onclick="changeChannel('tv360', this, event)">TV 360</button>
-         <button class="tv-channel-btn" onclick="changeChannel('jim', this, event)">Suomi TV</button>
-      </div>
+<div id="floatingTvWidget" class="floating-tv-widget">
+  <button class="dismiss" aria-label="Hide TV" onclick="dismissTv()">✕</button>
+  <div id="tvBox" class="tv-box state-mini">
+    <button id="previewExpand" onclick="toggleMiniTv()" aria-label="Expand WildEarth and show channels"></button>
+    <button id="tvScreenContent" onclick="toggleMiniTv()">▶<br><small>TV</small></button>
+    <div class="tv-tools"><a id="tvLink" target="_blank" rel="noopener">Open ↗</a>
+      <button id="tvFull" aria-label="Toggle full screen">⛶</button>
+      <button onclick="shrinkMiniTv()" aria-label="Return to animal preview">↘</button>
     </div>
+    <video id="wildVideo" hidden autoplay muted playsinline webkit-playsinline preload="auto" poster="https://i.ytimg.com/vi/JEvAKgSY3II/mqdefault.jpg"></video>
+    <iframe id="floatingTvIframe" title="TV" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <div id="tvChannelBar" class="tv-channel-bar"></div>
   </div>
+</div>
   <!-- STORY VIEWER MODAL -->
   <div id="storyViewerModal" class="story-viewer-modal">
     <div class="story-progress-container" id="storyProgressContainer"></div>
@@ -2963,7 +2836,7 @@
       <div class="book-top">
         <div>
           <h3 id="bookMainTitle">Our Love Book</h3>
-          <div class="book-sub">Two pages stay visible together. Book is centered and scaled to fit the screen.</div>
+          <div class="book-sub"><span id="bookCount"></span> <span id="bookStatus" role="status"></span></div>
         </div>
 
         <div class="book-tabs" id="bookTabsContainer">
@@ -3019,7 +2892,7 @@
     </div>
   </div>
 
-  <div class="book-measurer" id="bookMeasurer"></div>
+  <textarea class="page-editor" style="position:fixed;left:-10000px;top:0;visibility:hidden" id="bookMeasurer" tabindex="-1" aria-hidden="true"></textarea>
   <script>
     /* --- 💡 NEW TIPS FEATURE SİSTEMİ BAŞLANGIÇ --- */
     const tipsList = [
@@ -3331,32 +3204,9 @@
       const btnCircle = document.getElementById('podcastBtnCircle');
       if(!box || !iframe || !btnCircle) return;
 
-      const radioAudio = document.getElementById("radioAudio");
-      const musicAudio = document.getElementById("loveAudio");
-
       if (!isPodcastPlaying) {
-        if (radioAudio && !radioAudio.paused) {
-          radioAudio.pause();
-          const powerBtn = document.getElementById("openPowerFmBtn");
-          const metroBtn = document.getElementById("openMetroFmBtn");
-          const heartBtn = document.getElementById("openHeartFmBtn");
-          if (powerBtn) powerBtn.textContent = "▶";
-          if (metroBtn) metroBtn.textContent = "▶";
-          if (heartBtn) heartBtn.textContent = "▶";
-          radioAudio.dataset.wasPlaying = "true";
-        }
-
-        if (musicAudio && !musicAudio.paused) {
-          musicAudio.pause();
-          const musicBtn = document.getElementById("openMusicBtn");
-          if (musicBtn) musicBtn.textContent = "▶";
-        }
-
-        const tvBox = document.getElementById('tvBox');
-        if (tvBox && tvBox.classList.contains('state-expanded')) {
-           shrinkMiniTv(e);
-        }
-
+        box.dataset.restorePreview=String(el('tvBox').classList.contains('state-preview'));
+        silenceMedia(true);
         box.classList.add('open');
         
         if(!iframe.src || iframe.src === window.location.href || iframe.src === "") {
@@ -3383,16 +3233,16 @@
       const radioAudio = document.getElementById("radioAudio");
 
       if(box) box.classList.remove('open');
-      if(iframe) iframe.src = ""; 
+      if(iframe) iframe.removeAttribute("src"); 
       isPodcastPlaying = false;
       if(btnCircle) {
          btnCircle.classList.remove('playing');
          btnCircle.querySelector('.podcast-icon-fg').textContent = '🎙️';
       }
 
-      if (radioAudio && radioAudio.dataset.wasPlaying === "true") {
-        radioAudio.play().catch(err => console.log(err));
-        radioAudio.dataset.wasPlaying = "false";
+      if(e!==false){
+        if(box.dataset.restorePreview==='true') shrinkMiniTv();
+        else restoreRadio();
       }
     }
 
@@ -3406,106 +3256,258 @@
     }
     /* --- PODCAST SİSTEMİ BİTİŞ --- */
 
-    /* --- TV WIDGET SİSTEMİ --- */
-    function changeChannel(channel, btn, e) {
-      if(e) e.stopPropagation();
-      const iframe = document.getElementById('floatingTvIframe');
-      const screenContent = document.getElementById('tvScreenContent');
-      if(!iframe || !screenContent) return;
-      
-      document.querySelectorAll('.tv-channel-btn').forEach(b => b.classList.remove('active'));
-      if(btn) btn.classList.add('active');
-
-      if(channel === 'beyaz') {
-         iframe.src = "https://m.beyaztv.com.tr/canli-yayin/";
-         screenContent.innerHTML = '<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: white;"><path d="M8 5v14l11-7z"/></svg><span style="font-size: 0.55rem; font-weight: bold; margin-top: 4px; text-shadow: 0 0 5px rgba(255,79,168,0.8);">BEYAZ TV</span>';
-      }
-      else if(channel === 'trtbelgesel') {
-         iframe.src = "https://www.tabii.com/watch/live/trtbelgesel?trackId=150012";
-         screenContent.innerHTML = '<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: white;"><path d="M8 5v14l11-7z"/></svg><span style="font-size: 0.55rem; font-weight: bold; margin-top: 4px; text-shadow: 0 0 5px rgba(255,79,168,0.8);">TRT BELGESEL</span>';
-      }
-      else if(channel === 'tv360') {
-         iframe.src = "https://www.tv360.com.tr/canli-yayin";
-         screenContent.innerHTML = '<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: white;"><path d="M8 5v14l11-7z"/></svg><span style="font-size: 0.55rem; font-weight: bold; margin-top: 4px; text-shadow: 0 0 5px rgba(255,79,168,0.8);">TV 360</span>';
-      }
-      else if(channel === 'jim') {
-         iframe.src = "https://www.tvkaista.org/jim/suora";
-         screenContent.innerHTML = '<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: white;"><path d="M8 5v14l11-7z"/></svg><span style="font-size: 0.55rem; font-weight: bold; margin-top: 4px; text-shadow: 0 0 5px rgba(255,79,168,0.8);">JIM TV</span>';
-      }
+const el = id => document.getElementById(id);
+const stations = {
+  Power: ['https://live.powerapp.com.tr/powerfmadver/mpeg/icecast.audio',
+          'https://live.powerapp.com.tr/powerfmadver/abr/playlist.m3u8'],
+  Metro: ['https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM.mp3'],
+  Heart: ['https://live.heartfm.com.tr/listen/heart_fm/128.aac']
+};
+let station = '', resumeStation = '', attempt = 0, timeout, hls;
+const radio = el('radioAudio');
+function radioUI(message='', playing=false) {
+  el('radioStatus').textContent=message;
+  el('powerLink').hidden=!(station==='Power' && message);
+  for (const name in stations) {
+    const b=el('open'+name+'FmBtn');
+    b.textContent=name===station ? (playing?'❚❚':'…') : '▶';
+    b.setAttribute('aria-label',(name===station?'Stop ':'Play ')+name+' FM');
+  }
+}
+function resetStream(){
+  ++attempt;
+  clearTimeout(timeout);
+  radio.onerror=radio.onplaying=radio.onended=radio.onwaiting=radio.onstalled=null;
+  if(hls){hls.destroy();hls=null}
+  radio.pause();
+  radio.removeAttribute('src');
+  radio.load();
+}
+function stopRadio(){
+  resetStream();
+  station='';
+  radioUI();
+}
+function tune(name,index=0){
+  resetStream();
+  station=name;
+  const token=attempt, url=stations[name][index];
+  if(!url){
+    radioUI(name+' FM unavailable. Tap ▶ to retry.');
+    station='';
+    el('open'+name+'FmBtn').textContent='▶';
+    el('open'+name+'FmBtn').setAttribute('aria-label','Play '+name+' FM');
+    return;
+  }
+  radioUI('Connecting to '+name+' FM…');
+  const next=()=>{if(token===attempt)tune(name,index+1)};
+  const wait=()=>{
+    if(token!==attempt)return;
+    clearTimeout(timeout);
+    timeout=setTimeout(next,10000);
+  };
+  radio.onwaiting=wait;
+  radio.onstalled=()=>{if(radio.readyState<3)wait()};
+  radio.onended=radio.onerror=next;
+  radio.onplaying=()=>{
+    if(token!==attempt)return;
+    clearTimeout(timeout);
+    radioUI('',true);
+  };
+  wait();
+  function play(){
+    if(token!==attempt)return;
+    radio.play().catch(err=>{
+      if(token!==attempt)return;
+      if(err.name==='NotAllowedError'){
+        stopRadio();
+        el('radioStatus').textContent='Tap ▶ to allow playback.';
+        el('powerLink').hidden=name!=='Power';
+      }else next();
+    });
+  }
+  if(url.endsWith('.m3u8') && !radio.canPlayType('application/vnd.apple.mpegurl')){
+    function attach(){
+      if(token!==attempt)return;
+      if(!window.Hls?.isSupported())return next();
+      hls=new Hls({maxBufferLength:15});
+      hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)next()});
+      hls.on(Hls.Events.MANIFEST_PARSED,play);
+      hls.loadSource(url);
+      hls.attachMedia(radio);
     }
+    if(window.Hls)return attach();
+    const script=document.createElement('script');
+    script.src='https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js';
+    script.onload=attach;
+    script.onerror=next;
+    document.head.append(script);
+  }else{
+    radio.src=url;
+    play();
+  }
+}
+function initRadio(){
+  for(const name in stations){
+    el('open'+name+'FmBtn').onclick=()=>{
+      if(name===station)return stopRadio();
+      silenceMedia();
+      tune(name);
+    };
+  }
+}
+const channels={
+  wild:['WildEarth','https://wildearth.tv/live/'],
+  beyaz:['Beyaz TV','https://m.beyaztv.com.tr/canli-yayin/'],
+  animals:['Nat Geo Animals','JEvAKgSY3II','https://www.youtube.com/channel/UCDPk9MG2RexnOMGTD-YnSnA/streams'],
+  cukurova:['Çukurova live','yq2QNxzcUUo','https://www.youtube.com/live/yq2QNxzcUUo?si=-hvdVjGJhui_ErnO'],
+  tv360:['TV 360','https://www.tv360.com.tr/canli-yayin'],
+  jim:['Suomi TV','https://www.tvkaista.org/jim/suora']
+};
+let currentChannel='animals';
+function changeChannel(key, muted=false){
+  currentChannel=key;
+  const [name,src,external]=channels[key];
+  const frame=el('floatingTvIframe');
+  frame.title=name;
+  const wild=key==='wild';
+  frame.hidden=wild;
+  wildVideo.hidden=!wild;
+  if(wild){
+    frame.removeAttribute('src');
+    startWild(muted);
+  }else{
+    stopWild();
+    frame.src=external?'https://www.youtube.com/embed/'+src+'?autoplay=1&playsinline=1&rel=0'+(muted?'&mute=1':''):src;
+  }
+  el('tvLink').href=external||src;
+  el('tvLink').textContent=external?'YouTube ↗':'Open ↗';
 
-    function toggleMiniTv() {
-      const tvBox = document.getElementById('tvBox');
-      const iframe = document.getElementById('floatingTvIframe');
-      const radioAudio = document.getElementById("radioAudio");
-      if(!tvBox || !iframe) return;
-
-      if (tvBox.classList.contains('state-mini')) {
-        tvBox.classList.remove('state-mini');
-        tvBox.classList.add('state-expanded');
-        
-        if (isPodcastPlaying) closePodcast(); 
-        
-        if (radioAudio && !radioAudio.paused) {
-          radioAudio.pause();
-          document.querySelectorAll('.tiny-btn .icon').forEach(icon => {
-            if(icon.parentElement.id.includes('FmBtn')) icon.textContent = "▶";
-          });
-          radioAudio.dataset.wasPlaying = "true";
-        }
-        
-        if(!iframe.src || iframe.src === window.location.href) {
-           changeChannel('beyaz', document.querySelector('.tv-channel-btn'));
-        }
-      }
-    }
-
-    function toggleFakeFullscreen(e) {
-      e.stopPropagation();
-      const tvBox = document.getElementById('tvBox');
-      if(!tvBox) return;
-      tvBox.classList.toggle('fake-fullscreen');
-      
-      const btn = e.target;
-      if(tvBox.classList.contains('fake-fullscreen')) {
-        btn.textContent = "↙"; 
-        btn.title = "Küçült";
-      } else {
-        btn.textContent = "⛶"; 
-        btn.title = "Tam Ekran";
-      }
-    }
-
-    function shrinkMiniTv(e) {
-      if(e) e.stopPropagation(); 
-      const tvBox = document.getElementById('tvBox');
-      const iframe = document.getElementById('floatingTvIframe');
-      const radioAudio = document.getElementById("radioAudio");
-      if(!tvBox || !iframe) return;
-
-      tvBox.classList.remove('state-expanded');
-      tvBox.classList.remove('fake-fullscreen'); 
-      tvBox.classList.add('state-mini');
-      
-      const fsBtn = document.querySelector('.tv-fullscreen-btn');
-      if(fsBtn) { fsBtn.textContent = "⛶"; fsBtn.title = "Tam Ekran"; }
-
-      iframe.src = ""; 
-
-      if (radioAudio && radioAudio.dataset.wasPlaying === "true") {
-        radioAudio.play().catch(e => console.log(e));
-        radioAudio.dataset.wasPlaying = "false";
-      }
-    }
-
-    function dismissEntireTv(e) {
-      if (e) e.stopPropagation(); 
-      if (isPodcastPlaying) closePodcast(); 
-      const widget = document.getElementById('floatingTvWidget');
-      const iframe = document.getElementById('floatingTvIframe');
-      if(widget) widget.style.display = 'none';
-      if(iframe) iframe.src = "";
-    }
+  el('tvChannelBar').querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.key===key);
+    b.setAttribute('aria-pressed',String(b.dataset.key===key));
+  });
+}
+for(const [key,[name]] of Object.entries(channels)){
+  const b=document.createElement('button');
+  b.className='tv-channel-btn';
+  b.dataset.key=key;
+  b.textContent=name;
+  b.onclick=()=>changeChannel(key);
+  el('tvChannelBar').append(b);
+}
+function silenceMedia(remember=false, keepTV=false){
+  resumeStation=remember?(station||resumeStation):'';
+  stopRadio();
+  el('loveAudio').pause();
+  el('openMusicBtn').textContent='▶';
+  el('morningBirdAudio').pause();
+  if(!keepTV && (remember || !el('tvBox').classList.contains('state-preview'))) foldTv();
+  if(isPodcastPlaying) closePodcast(false);
+  if(!remember && !keepTV && el('tvBox').classList.contains('state-mini'))shrinkMiniTv();
+}
+function restoreRadio(){
+  if(resumeStation){
+    const name=resumeStation;
+    resumeStation='';
+    tune(name);
+  }
+}
+const wildVideo=el('wildVideo');
+const wildUrl='https://dqga3jatxofgx.cloudfront.net/WildEarth360.m3u8';
+let wildHls=null, wildActive=false, wildRetry, wildVersion=0;
+function playWild(){
+  if(!wildActive || document.hidden)return;
+  wildVideo.play().catch(()=>{}); // A later gesture may be required in an iOS web view.
+}
+function stopWild(){
+  clearTimeout(wildRetry);
+  wildActive=false;
+  wildVersion++;
+  if(wildHls){wildHls.destroy();wildHls=null}
+  wildVideo.onerror=null;
+  wildVideo.pause();
+  wildVideo.removeAttribute('src');
+  wildVideo.load();
+}
+function startWild(mini){
+  wildVideo.controls=!mini;
+  wildVideo.muted=mini;
+  if(wildActive && !wildVideo.error){playWild();return}
+  stopWild();
+  wildActive=true;
+  const version=wildVersion;
+  function retry(){
+    if(version!==wildVersion)return;
+    clearTimeout(wildRetry);
+    wildRetry=setTimeout(()=>{
+      if(version!==wildVersion)return;
+      stopWild();
+      startWild(el('tvBox').classList.contains('state-preview'));
+    },12000);
+  }
+  wildVideo.onerror=retry;
+  if(wildVideo.canPlayType('application/vnd.apple.mpegurl')){
+    wildVideo.src=wildUrl;
+    playWild();
+    return;
+  }
+  function attach(){
+    if(version!==wildVersion)return;
+    if(!window.Hls?.isSupported()){retry();return}
+    wildHls=new Hls({maxBufferLength:12,backBufferLength:0});
+    wildHls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)retry()});
+    wildHls.on(Hls.Events.MANIFEST_PARSED,playWild);
+    wildHls.loadSource(wildUrl);
+    wildHls.attachMedia(wildVideo);
+  }
+  if(window.Hls)return attach();
+  const script=document.createElement('script');
+  script.src='https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js';
+  script.onload=attach;
+  script.onerror=retry;
+  document.head.append(script);
+}
+function retryPreview(){
+  if(!el('tvBox').classList.contains('state-preview'))return;
+  if(document.hidden) wildVideo.pause();
+  else if(wildVideo.paused)playWild();
+}
+for(const type of ['touchend','click','keydown','visibilitychange'])document.addEventListener(type,retryPreview,{passive:true});
+window.addEventListener('pageshow',retryPreview);
+function toggleMiniTv(){
+  silenceMedia(true,true);
+  el('tvBox').className='tv-box state-expanded';
+  changeChannel('wild');
+}
+function foldTv(){
+  stopWild();
+  el('tvBox').className='tv-box state-mini';
+  el('floatingTvIframe').removeAttribute('src');
+  el('tvFull').textContent='⛶';
+}
+function dismissTv(){
+  foldTv();
+  el('floatingTvWidget').hidden=true;
+  restoreRadio();
+}
+function shrinkMiniTv(){
+  if(el('floatingTvWidget').hidden)return;
+  el('tvFull').textContent='⛶';
+  el('tvBox').className='tv-box state-preview';
+  changeChannel('wild',true);
+  restoreRadio();
+}
+el('tvFull').onclick=()=>{
+  const full=el('tvBox').classList.toggle('fake-fullscreen');
+  el('tvFull').textContent=full?'↙':'⛶';
+};
+initRadio();
+// Start inline and muted. The native YouTube play button remains available.
+if(document.visibilityState==='visible') shrinkMiniTv();
+else document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible' && !station && !isPodcastPlaying && !el('floatingTvWidget').hidden && el('tvBox').classList.contains('state-mini')) shrinkMiniTv();
+},{once:true});
 
     async function saveRemote(key, value) {
       appData[key] = value;
@@ -3590,7 +3592,7 @@
       }
 
       if (remoteData.shoppingList && remoteData.shoppingList.updatedAt > localTimestamps.shoppingList) {
-         if (activeId !== "shoppingListTextarea") {
+         if (activeId !== "shoppingListTextarea" || (!appData.shoppingList && el("shoppingListTextarea").value === "🛒 ")) {
             appData.shoppingList = remoteData.shoppingList.value;
             localTimestamps.shoppingList = remoteData.shoppingList.updatedAt;
             const sl = document.getElementById("shoppingListTextarea");
@@ -3604,14 +3606,14 @@
          updateCountdownDisplay();
       }
       
-      if (remoteData.bookPages && remoteData.bookPages.updatedAt > localTimestamps.bookPages) {
+      if (!pendingBook && !bookBusy && remoteData.bookPages && remoteData.bookPages.updatedAt > localTimestamps.bookPages) {
          if (activeId !== "leftPageTextarea" && activeId !== "rightPageTextarea") {
              appData.bookPages = remoteData.bookPages.value;
              state.bookPages = appData.bookPages;
              localTimestamps.bookPages = remoteData.bookPages.updatedAt;
              const bm = document.getElementById("bookModal");
              if(bm && bm.classList.contains("open")) {
-                 renderBook();
+                 layoutBook();
              }
          }
       }
@@ -4168,7 +4170,7 @@
     }
 
     function initShoppingList() {
-      const menuBtn = document.getElementById("menuShoppingListBtn");
+      const menuBtn = document.getElementById("shoppingListBtn");
       const modal = document.getElementById("shoppingListModal");
       const closeBtn = document.getElementById("shoppingListCloseBtn");
       const textarea = document.getElementById("shoppingListTextarea");
@@ -4181,7 +4183,7 @@
       });
 
       textarea.addEventListener("keydown", function(e) {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" && !e.isComposing) {
           e.preventDefault();
           const start = this.selectionStart;
           const end = this.selectionEnd;
@@ -4198,7 +4200,6 @@
       textarea.addEventListener("focus", function() {
         if (this.value.trim() === "") {
           this.value = "🛒 ";
-          saveRemote("shoppingList", this.value);
         }
       });
 
@@ -4738,109 +4739,127 @@
       modal.addEventListener("click", (event) => { if (event.target.id === "noteModal") closeNoteModal(); });
     }
 
-    function ensureBookUser() {
-      if (!state.bookPages[state.bookUser] || !Array.isArray(state.bookPages[state.bookUser])) {
-        state.bookPages[state.bookUser] = [""];
+    // Keep the stored page arrays compatible with the original Apps Script.
+    // Only actual edits update them. Screen and font changes are view-only.
+    let bookView=[''], bookStart=[0], bookText='', metrics='', composing=false;
+    const editors=[el('leftPageTextarea'),el('rightPageTextarea')];
+    const measure=el('bookMeasurer');
+    let pendingBook=false, bookBusy=false, bookTimer, revision=0;
+    function queueBook(){
+      appData.bookPages=state.bookPages;
+      pendingBook=true;
+      revision++;
+      try{localStorage.setItem(STORAGE_KEYS.syncCache,JSON.stringify(appData))}catch{}
+      el('bookStatus').textContent=' · Saving…';
+      clearTimeout(bookTimer);
+      bookTimer=setTimeout(flushBook,500);
+    }
+    async function flushBook(){
+      if(!pendingBook || bookBusy)return;
+      clearTimeout(bookTimer);
+      bookBusy=true;
+      const sent=revision;
+      let delay=0;
+      try{
+        const body='payload='+encodeURIComponent(JSON.stringify({key:'bookPages',value:state.bookPages}));
+        const response=await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,keepalive:body.length<60000});
+        const data=await response.json();
+        if(data.status!=='success')throw Error('Save failed');
+        localTimestamps.bookPages=data.updatedAt||localTimestamps.bookPages;
+        if(sent===revision){
+          pendingBook=false;
+          el('bookStatus').textContent=' · Saved';
+        }
+      }catch{
+        delay=10000;
+        el('bookStatus').textContent=' · Sync pending';
+      }finally{
+        bookBusy=false;
+        if(pendingBook)bookTimer=setTimeout(flushBook,delay);
       }
-      if (state.bookPages[state.bookUser].length === 0) {
-        state.bookPages[state.bookUser] = [""];
+    }
+    function pageMetrics(){
+      const t=editors[0], css=getComputedStyle(t);
+      measure.style.width=t.clientWidth+'px';
+      return [t.clientWidth,t.clientHeight,css.font,css.lineHeight].join('|');
+    }
+    function visiblePage(value){
+      // A boundary newline is kept in the saved text, not painted as an
+      // additional row. Typing at the end of the last page continues after it.
+      if(value.endsWith('\n') && !fitsPage(value))return value.slice(0,-1);
+      return value;
+    }
+    function fitsPage(value){
+      measure.value=value;
+      return measure.scrollHeight<=measure.clientHeight;
+    }
+    const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+    function pageEnd(text,start){
+      let lo=start,hi=Math.min(text.length,start+1500);
+      while(hi<text.length && fitsPage(text.slice(start,hi))){
+        lo=hi;
+        hi=Math.min(text.length,start+2*(hi-start));
       }
-      return state.bookPages[state.bookUser];
-    }
-
-    async function saveBookPages() {
-      await saveRemote("bookPages", state.bookPages);
-    }
-
-    function getSpreadIndices() {
-      const leftIndex = state.currentSpread * 2;
-      return { leftIndex, rightIndex: leftIndex + 1 };
-    }
-
-    function getBookMetrics() {
-      const textarea = document.getElementById("leftPageTextarea");
-      const measurer = document.getElementById("bookMeasurer");
-      if(!textarea || !measurer) return { maxHeight: 525, measurer: null };
-      
-      const style = getComputedStyle(textarea);
-
-      measurer.style.width = textarea.clientWidth + "px";
-      measurer.style.padding = style.padding;
-      measurer.style.fontFamily = style.fontFamily;
-      measurer.style.fontSize = style.fontSize;
-      measurer.style.lineHeight = style.lineHeight;
-      measurer.style.letterSpacing = style.letterSpacing;
-      measurer.style.boxSizing = "border-box";
-
-      return {
-        maxHeight: textarea.clientHeight || parseFloat(style.height) || 525,
-        measurer
-      };
-    }
-
-    function pageFits(text) {
-      const { measurer, maxHeight } = getBookMetrics();
-      if(!measurer) return true;
-      measurer.textContent = text || "";
-      return measurer.scrollHeight <= (maxHeight + 5); 
-    }
-
-    function splitTextToFit(text) {
-      if (!text) return { fit: "", rest: "" };
-      if (pageFits(text)) return { fit: text, rest: "" };
-
-      let low = 0; let high = text.length; let best = 0;
-      while (low <= high) {
-        const mid = Math.floor((low + high) / 2);
-        const sample = text.slice(0, mid);
-        if (pageFits(sample)) { best = mid; low = mid + 1; } 
-        else { high = mid - 1; }
+      while(lo<hi){
+        const mid=Math.ceil((lo+hi)/2);
+        if(fitsPage(text.slice(start,mid)))lo=mid;
+        else hi=mid-1;
       }
-      if (best <= 0) return { fit: text.slice(0, 1), rest: text.slice(1) };
-
-      let split = best;
-      const lookback = Math.max(0, best - 80);
-      const chunk = text.slice(lookback, best);
-      const breakCandidates = [ chunk.lastIndexOf("\n"), chunk.lastIndexOf(" "), chunk.lastIndexOf(". "), chunk.lastIndexOf(", ") ];
-      const candidate = Math.max(...breakCandidates);
-      if (candidate > 0) { split = lookback + candidate + 1; }
-      return { fit: text.slice(0, split), rest: text.slice(split) };
-    }
-
-    function paginateText(text) {
-      if (!text) return [""];
-      const pages = [];
-      let remaining = text;
-      while (remaining.length > 0) {
-        const { fit, rest } = splitTextToFit(remaining);
-        pages.push(fit);
-        if (!rest) break;
-        remaining = rest;
+      if(lo===text.length)return lo;
+      // Break at a nearby word boundary without dropping spaces or punctuation.
+      if(!/\s/.test(text[lo]) && !/\s/.test(text[lo-1])){
+        const tail=text.slice(Math.max(start,lo-70),lo);
+        const last=tail.match(/[ \t][^\s]*$/);
+        if(last && lo-last[0].length+1>start)lo-=last[0].length-1;
       }
-      return pages.length ? pages : [""];
+      if(graphemes){
+        const part=graphemes.segment(text.slice(start,lo+40)).containing(lo-start);
+        if(part && part.index>0)lo=start+part.index;
+      }else if(/[\uDC00-\uDFFF]/.test(text[lo]))lo--;
+      return Math.max(start+1,lo);
     }
-
-    function trimTrailingEmptyPages(pages) {
-      while (pages.length > 1 && pages[pages.length - 1] === "") { pages.pop(); }
-      return pages;
+    function paginate(text,from=0,reuseTail=false){
+      const pages=bookView.slice(0,from), starts=bookStart.slice(0,from);
+      let at=bookStart[from]||0;
+      const delta=text.length-bookText.length;
+      const previous=new Map(bookStart.map((offset,i)=>[offset,i]));
+      while(at<text.length){
+        const reuse=previous.get(at-delta);
+        if(reuseTail && text!==bookText && reuse!==undefined && text.slice(at)===bookText.slice(at-delta)){
+          for(let k=reuse;k<bookView.length;k++){
+            pages.push(bookView[k]);
+            starts.push(bookStart[k]+delta);
+          }
+          break;
+        }
+        let end=pageEnd(text,at);
+        // Keep a line ending at the bottom of the current page with that page.
+        if(text[end]==='\n' && text[end-1]!=='\n')end++;
+        if(end<text.length && text.length-end<2048 && !text.slice(end).trim())end=text.length;
+        starts.push(at);
+        pages.push(text.slice(at,end));
+        at=end;
+      }
+      bookText=text;
+      bookView=pages.length?pages:[''];
+      bookStart=starts.length?starts:[0];
     }
-
-    async function repaginateFrom(startIndex) {
-      const pages = ensureBookUser();
-      const tailText = pages.slice(startIndex).join("");
-      const newTailPages = paginateText(tailText);
-      pages.splice(startIndex, pages.length - startIndex, ...newTailPages);
-      trimTrailingEmptyPages(pages);
-      await saveBookPages();
+    function layoutBook(){
+      metrics=pageMetrics();
+      const raw=state.bookPages[state.bookUser];
+      const text=(Array.isArray(raw)?raw.join(''):String(raw??'')).replace(/\r\n?/g,'\n');
+      paginate(text);
+      renderBook();
     }
-
-    function setCaretToEnd(textarea) {
-      if(!textarea) return;
-      textarea.focus();
-      const len = textarea.value.length;
-      textarea.setSelectionRange(len, len);
+    function refreshLayout(force=false){
+      if(composing || !el('bookModal').classList.contains('open'))return;
+      if(!force && metrics===pageMetrics())return;
+      const side=editors.indexOf(document.activeElement);
+      const offset=bookStart[state.currentSpread*2+Math.max(0,side)]??bookText.length;
+      const cursor=offset+(side<0?0:editors[side].selectionStart);
+      layoutBook();
+      placeCursor(cursor,side>=0,true);
     }
-
     function playFlip(direction) {
       const el = direction === "next" ? document.getElementById("flipNextSheet") : document.getElementById("flipPrevSheet");
       if(!el) return;
@@ -4863,7 +4882,7 @@
       const shellStyle = getComputedStyle(shell);
       const shellPaddingX = parseFloat(shellStyle.paddingLeft || "0") + parseFloat(shellStyle.paddingRight || "0");
       const shellPaddingY = parseFloat(shellStyle.paddingTop || "0") + parseFloat(shellStyle.paddingBottom || "0");
-      const availableWidth = Math.max(320, shell.clientWidth - shellPaddingX - 8);
+      const availableWidth = Math.max(180, shell.clientWidth - shellPaddingX - 8);
       const availableHeight = Math.max(360, window.innerHeight - shellPaddingY - 78 - 92 - 42);
 
       const widthScale = availableWidth / baseWidth;
@@ -4871,77 +4890,109 @@
       const scale = Math.max(0.20, Math.min(widthScale, heightScale, 1.0));
 
       wrap.style.transform = `scale(${scale})`;
-      stage.style.minHeight = `${Math.ceil(baseHeight * scale) + 24}px`;
+      stage.style.height = stage.style.minHeight = `${Math.ceil(baseHeight * scale) + 24}px`;
     }
 
-    function renderBook() {
-      const pages = ensureBookUser();
-      const maxSpread = Math.max(0, Math.ceil(pages.length / 2) - 1);
-      if (state.currentSpread > maxSpread) state.currentSpread = maxSpread;
-
-      const { leftIndex, rightIndex } = getSpreadIndices();
-      const pagePrefix = state.bookUser === "Shared" ? "Our Dreams" : state.bookUser;
-
-      const lTitle = document.getElementById("leftPageTitle");
-      const rTitle = document.getElementById("rightPageTitle");
-      const lNum = document.getElementById("leftPageNumber");
-      const rNum = document.getElementById("rightPageNumber");
-      
-      if(lTitle) lTitle.textContent = `${pagePrefix} — Page ${leftIndex + 1}`;
-      if(rTitle) rTitle.textContent = `${pagePrefix} — Page ${rightIndex + 1}`;
-      if(lNum) lNum.textContent = leftIndex + 1;
-      if(rNum) rNum.textContent = rightIndex + 1;
-      
-      const leftEl = document.getElementById("leftPageTextarea");
-      const rightEl = document.getElementById("rightPageTextarea");
-      
-      if(leftEl && document.activeElement !== leftEl) leftEl.value = pages[leftIndex] || "";
-      if(rightEl && document.activeElement !== rightEl) rightEl.value = pages[rightIndex] || "";
-      
-      const prevBtn = document.getElementById("prevBookPagesBtn");
-      const nextBtn = document.getElementById("nextBookPagesBtn");
-      if(prevBtn) prevBtn.disabled = state.currentSpread === 0;
-      if(nextBtn) nextBtn.disabled = state.currentSpread >= maxSpread;
-      
+    function renderBook(){
+      const last=Math.floor((bookView.length-1)/2);
+      state.currentSpread=Math.max(0,Math.min(last,state.currentSpread));
+      const first=state.currentSpread*2;
+      const name=state.bookUser==='Shared'?'Our Dreams':state.bookUser;
+      editors.forEach((area,side)=>{
+        const id=side?'right':'left', index=first+side;
+        const raw=bookView[index]??'';
+        const text=visiblePage(raw);
+        area.dataset.boundary=raw.slice(text.length);
+        if(area.value!==text)area.value=text;
+        area.scrollTop=0;
+        const spare=index>=bookView.length;
+        el(id+'PageTitle').textContent=spare?'':name+' — Page '+(index+1);
+        el(id+'PageNumber').textContent=spare?'':index+1;
+        area.placeholder=spare?'':index?'Continue here…':'Write here…';
+        area.readOnly=spare;
+        area.setAttribute('aria-label',name+' page '+(index+1));
+      });
+      el('bookCount').textContent=bookView.length+(bookView.length===1?' page':' pages');
+      el('prevBookPagesBtn').disabled=first===0;
+      el('nextBookPagesBtn').disabled=state.currentSpread===last;
+      el('prevPageZone').hidden=first===0;
+      el('nextPageZone').hidden=state.currentSpread===last;
       fitBookToViewport();
     }
-
-    function focusPage(side) {
-      const el = side === "left" ? document.getElementById("leftPageTextarea") : document.getElementById("rightPageTextarea");
-      setCaretToEnd(el);
-    }
-
-    async function updateVisibleBookPage(side) {
-      const pages = ensureBookUser();
-      const { leftIndex, rightIndex } = getSpreadIndices();
-      while (pages.length <= rightIndex) pages.push("");
-      const leftTextarea = document.getElementById("leftPageTextarea");
-      const rightTextarea = document.getElementById("rightPageTextarea");
-      if(!leftTextarea || !rightTextarea) return;
-
-      const leftIsAtEnd = leftTextarea.selectionStart === leftTextarea.value.length;
-      const rightIsAtEnd = rightTextarea.selectionStart === rightTextarea.value.length;
-
-      pages[leftIndex] = leftTextarea.value;
-      pages[rightIndex] = rightTextarea.value;
-      const originalLeft = leftTextarea.value;
-      const originalRight = rightTextarea.value;
-
-      await repaginateFrom(leftIndex);
-      const updated = ensureBookUser();
+    function placeCursor(pos,focus=true,preferNext=false){
+      pos=Math.min(Math.max(0,pos),bookText.length);
+      let page=0;
+      while(page+1<bookStart.length && (bookStart[page+1]<pos || (preferNext && bookStart[page+1]===pos)))page++;
+      state.currentSpread=Math.floor(page/2);
       renderBook();
-
-      if (side === "left" && (updated[leftIndex] || "") !== originalLeft && leftIsAtEnd) { focusPage("right"); }
-      if (side === "right" && (updated[rightIndex] || "") !== originalRight && rightIsAtEnd) {
-        const maxSpread = Math.max(0, Math.ceil(updated.length / 2) - 1);
-        if (state.currentSpread < maxSpread) {
-          playFlip("next");
-          state.currentSpread += 1;
-          setTimeout(() => { renderBook(); focusPage("left"); }, 180);
-        }
-      }
+      if(!focus)return;
+      const area=editors[page%2], local=pos-bookStart[page];
+      if(document.activeElement!==area)area.focus({preventScroll:true});
+      area.setSelectionRange(local,local);
+      area.scrollTop=0;
     }
-
+    function commitBook(text,position,index,preferNext=false){
+      if(text===bookText)return;
+      // Include the preceding page so deletions pull the next lines back.
+      paginate(text,Math.max(0,index-1),true);
+      state.bookPages[state.bookUser]=bookView.slice();
+      placeCursor(position,true,preferNext);
+      queueBook();
+    }
+    function bindBook(){
+      editors.forEach((area,side)=>{
+        const page=()=>state.currentSpread*2+side;
+        function edit(){
+          if(composing || area.readOnly)return;
+          const i=page(),start=bookStart[i];
+          if(start===undefined)return;
+          const boundary=area.dataset.boundary||'';
+          const old=bookView[i].slice(0,bookView[i].length-boundary.length);
+          const appended=boundary && i===bookView.length-1 && area.value.startsWith(old) && area.value.length>old.length;
+          const changed=appended?bookView[i]+area.value.slice(old.length):area.value+(area.value && (i<bookView.length-1 || area.value.endsWith(old.slice(-1)))?boundary:'');
+          const text=bookText.slice(0,start)+changed+bookText.slice(start+bookView[i].length);
+          commitBook(text,start+area.selectionStart+(appended?boundary.length:0),i,area.selectionStart===0);
+        }
+        area.oncompositionstart=()=>{composing=true};
+        area.oncompositionend=()=>{composing=false;edit()};
+        area.oninput=edit;
+        area.onfocus=()=>{
+          if(area.readOnly)placeCursor(bookText.length);
+        };
+        area.onbeforeinput=e=>{
+          if(composing || area.selectionStart!==area.selectionEnd)return;
+          const i=page();
+          let pos=bookStart[i]+area.selectionStart;
+          if(i===bookView.length-1 && area.dataset.boundary && area.selectionStart===area.value.length && e.inputType==='deleteContentBackward'){
+            e.preventDefault();
+            commitBook(bookText.slice(0,-1),bookText.length-1,i);
+            return;
+          }
+          const back=e.inputType==='deleteContentBackward' && area.selectionStart===0 && pos>0;
+          const forward=e.inputType==='deleteContentForward' && area.selectionStart===area.value.length && pos<bookText.length;
+          if(!back && !forward)return;
+          e.preventDefault();
+          const cluster=graphemes?.segment(bookText).containing(back?pos-1:pos);
+          const start=cluster?.index??(back?pos-Array.from(bookText.slice(0,pos)).pop().length:pos);
+          const end=cluster?start+cluster.segment.length:back?pos:pos+String.fromCodePoint(bookText.codePointAt(pos)).length;
+          commitBook(bookText.slice(0,start)+bookText.slice(end),start,i);
+        };
+        area.onkeydown=e=>{
+          if(composing || e.shiftKey || area.selectionStart!==area.selectionEnd)return;
+          const i=page();
+          if(e.key==='ArrowRight' && area.selectionStart===area.value.length && i+1<bookView.length){
+            e.preventDefault();placeCursor(bookStart[i+1],true,true);
+          }else if(e.key==='ArrowLeft' && area.selectionStart===0 && i>0){
+            e.preventDefault();placeCursor(bookStart[i]);
+          }
+        };
+      });
+      window.addEventListener('pagehide',flushBook);
+      window.addEventListener('online',flushBook);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)flushBook()});
+      document.fonts?.ready.then(()=>refreshLayout(true));
+      document.fonts?.addEventListener('loadingdone',()=>refreshLayout(true));
+    }
     async function openBook(mode) {
       document.body.style.overflow = "hidden"; 
       const titleEl = document.getElementById("bookMainTitle");
@@ -4962,40 +5013,42 @@
             if (state.bookUser === "Shared") { switchBookUser("John"); }
           }
           modal.classList.add("open");
-          requestAnimationFrame(async () => { await repaginateFrom(0); renderBook(); });
+          layoutBook();
       }
     }
 
-    function closeBook() { 
+    function closeBook() {
+      flushBook(); 
       document.body.style.overflow = ""; 
       const modal = document.getElementById("bookModal");
       if(modal) modal.classList.remove("open"); 
     }
 
     function switchBookUser(user) {
+      flushBook();
       state.bookUser = user;
       state.currentSpread = 0;
       const tabJohn = document.getElementById("bookTabJohn");
       const tabVerna = document.getElementById("bookTabVerna");
       if(tabJohn) tabJohn.classList.toggle("active", user === "John");
       if(tabVerna) tabVerna.classList.toggle("active", user === "Verna");
-      renderBook();
+      layoutBook();
     }
 
     function goToNextSpread() {
-      const pages = ensureBookUser();
+      const pages = bookView;
       const maxSpread = Math.max(0, Math.ceil(pages.length / 2) - 1);
       if (state.currentSpread >= maxSpread) return;
       playFlip("next");
       state.currentSpread += 1;
-      setTimeout(renderBook, 180);
+      renderBook();
     }
 
     function goToPrevSpread() {
       if (state.currentSpread === 0) return;
       playFlip("prev");
       state.currentSpread -= 1;
-      setTimeout(renderBook, 180);
+      renderBook();
     }
 
     function initBook() {
@@ -5011,9 +5064,7 @@
       const pz = document.getElementById("prevPageZone"); if(pz) pz.onclick = goToPrevSpread;
       const nz = document.getElementById("nextPageZone"); if(nz) nz.onclick = goToNextSpread;
       
-      const lta = document.getElementById("leftPageTextarea"); if(lta) lta.addEventListener("input", () => { updateVisibleBookPage("left"); });
-      const rta = document.getElementById("rightPageTextarea"); if(rta) rta.addEventListener("input", () => { updateVisibleBookPage("right"); });
-      
+      bindBook();
       const bm = document.getElementById("bookModal");
       if(bm) bm.addEventListener("click", (event) => { if (event.target.id === "bookModal") closeBook(); });
       
@@ -5086,19 +5137,7 @@
       playBtn.onclick = async () => {
         if (!playlist || playlist.length === 0) return;
 
-        const radioAudio = document.getElementById("radioAudio");
-        const powerBtn = document.getElementById("openPowerFmBtn");
-        const metroBtn = document.getElementById("openMetroFmBtn");
-        const heartBtn = document.getElementById("openHeartFmBtn");
-        
-        if (radioAudio && !radioAudio.paused) {
-          radioAudio.pause();
-          if (powerBtn) powerBtn.textContent = "▶";
-          if (metroBtn) metroBtn.textContent = "▶";
-          if (heartBtn) heartBtn.textContent = "▶";
-        }
-
-        if (isPodcastPlaying) closePodcast();
+        if(audio.paused) silenceMedia();
 
         try {
           if (audio.paused) { 
@@ -5118,58 +5157,6 @@
          console.log(`Could not load track: ${playlist[currentTrackIndex]}. Skipping...`);
          setTimeout(playNext, 150);
       });
-    }
-
-    function initRadio() {
-      const powerBtn = document.getElementById("openPowerFmBtn");
-      const metroBtn = document.getElementById("openMetroFmBtn");
-      const heartBtn = document.getElementById("openHeartFmBtn");
-      const radioAudio = document.getElementById("radioAudio");
-      const musicAudio = document.getElementById("loveAudio");
-      const musicBtn = document.getElementById("openMusicBtn");
-      if(!radioAudio) return;
-
-      const powerStreamUrl = "https://listen.powerapp.com.tr/powerfm/mpeg/icecast.audio";
-      const metroStreamUrl = "https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM.mp3"; 
-      const heartStreamUrl = "https://live.heartfm.com.tr/listen/heart_fm/128.aac";
-
-      async function toggleRadio(btnToPlay, streamUrl, otherBtns) {
-        if(!btnToPlay) return;
-        try {
-          if (radioAudio.paused || radioAudio.src !== streamUrl) {
-            
-            if (musicAudio && !musicAudio.paused) {
-              musicAudio.pause();
-              if(musicBtn) musicBtn.textContent = "▶";
-            }
-            
-            if (isPodcastPlaying) closePodcast();
-
-            if (!radioAudio.src || radioAudio.src !== streamUrl) {
-                radioAudio.src = streamUrl;
-            }
-
-            radioAudio.load();
-            await radioAudio.play(); 
-            btnToPlay.textContent = "❚❚"; 
-            
-            otherBtns.forEach(btn => {
-               if(btn) btn.textContent = "▶";
-            });
-            
-          } else { 
-            radioAudio.pause(); 
-            btnToPlay.textContent = "▶"; 
-          }
-        } catch(e) { 
-          console.error("Radio playback error:", e); 
-          alert("Couldn't connect to the radio stream. Please try again.");
-        }
-      }
-
-      if(powerBtn) powerBtn.onclick = () => toggleRadio(powerBtn, powerStreamUrl, [metroBtn, heartBtn]);
-      if(metroBtn) metroBtn.onclick = () => toggleRadio(metroBtn, metroStreamUrl, [powerBtn, heartBtn]);
-      if(heartBtn) heartBtn.onclick = () => toggleRadio(heartBtn, heartStreamUrl, [powerBtn, metroBtn]);
     }
 
     function initMenu() {
@@ -5260,7 +5247,7 @@
     /* --- MORNING BIRD SOUND LOGIC --- */
     let birdPlayed = false;
     function playMorningBird() {
-      if (birdPlayed) return;
+      if (birdPlayed || station || isPodcastPlaying || el("tvBox").classList.contains("state-expanded")) return;
       const now = new Date();
       const hour = now.getHours();
       const minute = now.getMinutes();
@@ -5371,7 +5358,8 @@
     }
 
     async function init() {
-      await loadRemoteData(); 
+      const initialSync=loadRemoteData();
+      await Promise.race([initialSync,new Promise(resolve=>setTimeout(resolve,3000))]); 
 
       initTop();
       loadDailyNews(); 
@@ -5383,7 +5371,7 @@
       initShoppingList();
       initMovies();
       initReminders();
-      await loadPrayerTimes();
+      loadPrayerTimes();
       
       setInterval(updatePrayerHighlight, 60000);
 
@@ -5395,9 +5383,9 @@
       initMenu();
       initBook();
       initMusic();
-      initRadio(); 
+
       renderStoriesUI(); 
-      await loadWeather();
+      loadWeather();
       fitBookToViewport();
       
       initShootingStars(); 
@@ -5410,7 +5398,7 @@
         fitBookToViewport();
         const bookModal = document.getElementById("bookModal");
         if (bookModal && bookModal.classList.contains("open")) {
-          await repaginateFrom(0); renderBook();
+          refreshLayout();
         }
       });
       setInterval(loadWeather, 15 * 60 * 1000);
